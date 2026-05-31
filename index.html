@@ -18,7 +18,6 @@
   }
   html,body { min-height:100vh; background:var(--bg); color:var(--text1); font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-size:14px; line-height:1.5; }
   .app { max-width:1100px; margin:0 auto; padding:28px 20px 60px; }
-
   .header { display:flex; align-items:center; justify-content:space-between; margin-bottom:24px; flex-wrap:wrap; gap:12px; }
   .header-left { display:flex; align-items:center; gap:12px; }
   .live-indicator { display:flex; align-items:center; gap:6px; font-size:11px; font-weight:600; letter-spacing:.08em; color:var(--up); text-transform:uppercase; }
@@ -27,17 +26,15 @@
   .brand { font-size:18px; font-weight:600; letter-spacing:-.02em; }
   .brand span { color:var(--text3); font-weight:400; font-size:13px; margin-left:8px; }
   .clock { font-family:var(--mono); font-size:13px; color:var(--text3); background:var(--bg3); border:.5px solid var(--border); padding:5px 12px; border-radius:var(--radius-sm); letter-spacing:.04em; }
-
-  .status-bar { display:flex; align-items:center; gap:8px; margin-bottom:18px; font-size:11px; }
+  .status-bar { display:flex; align-items:center; gap:8px; margin-bottom:18px; font-size:11px; flex-wrap:wrap; }
   .status-badge { padding:3px 10px; border-radius:3px; font-weight:600; letter-spacing:.04em; }
   .status-loading { background:rgba(212,168,67,.12); color:var(--gold); }
   .status-live    { background:rgba(76,175,119,.12); color:var(--up); }
+  .status-partial { background:rgba(247,147,26,.12); color:var(--btc); }
   .status-error   { background:rgba(224,82,82,.12); color:var(--down); }
   .status-msg { color:var(--text3); }
-
   .asset-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-bottom:20px; }
   @media(max-width:700px){.asset-grid{grid-template-columns:repeat(2,1fr)}}
-  @media(max-width:400px){.asset-grid{grid-template-columns:1fr}}
   .asset-card { background:var(--bg2); border:.5px solid var(--border); border-radius:var(--radius); padding:16px; cursor:pointer; transition:border-color .2s,background .2s; }
   .asset-card:hover { background:var(--bg3); }
   .asset-card.sel-gold  { border-color:var(--gold); }
@@ -52,7 +49,9 @@
   .spark-wrap { height:38px; margin-top:12px; }
   .up{color:var(--up)} .down{color:var(--down)}
   .loading-price { color:var(--text3); font-size:16px; }
-
+  .data-tag { font-size:9px; padding:1px 5px; border-radius:2px; margin-left:4px; vertical-align:middle; }
+  .tag-real { background:rgba(76,175,119,.15); color:var(--up); }
+  .tag-sim  { background:rgba(255,255,255,.06); color:var(--text3); }
   .section { margin-bottom:16px; }
   .section-header { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
   .section-title { font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--text3); }
@@ -65,19 +64,16 @@
   .leg-swatch { width:16px; height:2px; border-radius:1px; }
   .chart-panel { background:var(--bg2); border:.5px solid var(--border); border-radius:var(--radius); padding:16px; }
   .chart-wrap { position:relative; width:100%; height:230px; }
-
   .bottom-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:16px; }
   @media(max-width:640px){.bottom-grid{grid-template-columns:1fr}}
   .panel { background:var(--bg2); border:.5px solid var(--border); border-radius:var(--radius); padding:16px; }
   .panel-title { font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--text3); margin-bottom:14px; }
-
   .corr-grid { display:grid; grid-template-columns:auto repeat(4,1fr); gap:3px; font-size:11px; font-family:var(--mono); }
   .corr-head { text-align:center; color:var(--text3); padding:4px 2px; }
   .corr-label { color:var(--text2); padding:4px 8px 4px 0; display:flex; align-items:center; white-space:nowrap; }
   .corr-cell { aspect-ratio:1; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:600; }
   .corr-legend { display:flex; align-items:center; gap:8px; margin-top:12px; font-size:10px; color:var(--text3); }
   .corr-legend-bar { flex:1; height:5px; border-radius:3px; background:linear-gradient(to right,#4A9EBF55,#2a2d32,#D4A84355); }
-
   .signal-list { list-style:none; }
   .signal-item { display:flex; align-items:flex-start; gap:8px; padding:9px 0; border-bottom:.5px solid var(--border); font-size:12px; line-height:1.55; }
   .signal-item:last-child { border-bottom:none; padding-bottom:0; }
@@ -86,7 +82,6 @@
   .badge-neg { background:rgba(224,82,82,.15); color:var(--down); }
   .badge-neu { background:rgba(255,255,255,.05); color:var(--text2); }
   .signal-text { color:var(--text2); }
-
   .vol-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
   @media(max-width:500px){.vol-grid{grid-template-columns:repeat(2,1fr)}}
   .vol-item { display:flex; flex-direction:column; gap:5px; }
@@ -94,14 +89,12 @@
   .vol-track { height:5px; background:rgba(255,255,255,.06); border-radius:3px; overflow:hidden; }
   .vol-fill { height:100%; border-radius:3px; transition:width 1s ease; }
   .vol-val { font-family:var(--mono); font-size:12px; font-weight:600; }
-
   .source-note { margin-top:10px; font-size:10px; color:var(--text3); text-align:right; }
   .footer { margin-top:32px; text-align:center; font-size:11px; color:var(--text3); letter-spacing:.04em; }
 </style>
 </head>
 <body>
 <div class="app">
-
   <div class="header">
     <div class="header-left">
       <div class="live-indicator"><div class="live-dot"></div>LIVE</div>
@@ -109,12 +102,10 @@
     </div>
     <div class="clock" id="clock">--:--:--</div>
   </div>
-
   <div class="status-bar">
     <span class="status-badge status-loading" id="status-badge">⟳ 加载中</span>
     <span class="status-msg" id="status-msg">正在拉取实时行情…</span>
   </div>
-
   <div class="asset-grid">
     <div class="asset-card sel-gold" onclick="selectCard('gold',this)">
       <div class="asset-ticker"><div class="ticker-dot" style="background:var(--gold)"></div>GOLD</div>
@@ -145,10 +136,9 @@
       <div class="spark-wrap"><canvas id="s-grain"></canvas></div>
     </div>
   </div>
-
   <div class="section">
     <div class="section-header">
-      <div class="section-title">标准化收益走势对比（基于真实历史数据）</div>
+      <div class="section-title">标准化收益走势对比</div>
       <div class="controls">
         <button class="ctrl-btn active" onclick="setRange(30,this)">30D</button>
         <button class="ctrl-btn" onclick="setRange(90,this)">90D</button>
@@ -162,197 +152,191 @@
       <div class="leg-item"><div class="leg-swatch" style="background:var(--grain)"></div>粮食</div>
     </div>
     <div class="chart-panel">
-      <div class="chart-wrap">
-        <canvas id="mainChart" role="img" aria-label="四种资产标准化价格走势"></canvas>
-      </div>
+      <div class="chart-wrap"><canvas id="mainChart"></canvas></div>
     </div>
-    <div class="source-note">数据来源：CoinGecko (BTC) · Yahoo Finance (GC=F, CL=F, ZW=F)</div>
+    <div class="source-note" id="source-note">数据来源：CoinGecko (BTC) · Yahoo Finance (GC=F, CL=F, ZW=F)</div>
   </div>
-
   <div class="bottom-grid">
     <div class="panel">
       <div class="panel-title">相关性矩阵（日收益率）</div>
       <div class="corr-grid" id="corr-grid"><div style="color:var(--text3);font-size:12px;padding:8px 0;">加载中…</div></div>
-      <div class="corr-legend">
-        <span>负相关</span><div class="corr-legend-bar"></div><span>正相关</span>
-      </div>
+      <div class="corr-legend"><span>负相关</span><div class="corr-legend-bar"></div><span>正相关</span></div>
     </div>
     <div class="panel">
       <div class="panel-title">联动信号分析</div>
       <ul class="signal-list" id="signal-list"><li style="color:var(--text3);font-size:12px;padding:8px 0;">加载中…</li></ul>
     </div>
   </div>
-
   <div class="panel">
     <div class="panel-title" style="margin-bottom:14px;">近30日波动率（年化）</div>
-    <div class="vol-grid" id="vol-grid"><div style="color:var(--text3);font-size:12px;">加载中…</div></div>
+    <div class="vol-grid" id="vol-grid"></div>
   </div>
-
-  <div class="footer">数据每5分钟自动刷新 · 历史行情使用真实收盘价 · 仅供参考</div>
+  <div class="footer">数据每5分钟自动刷新 · 仅供参考</div>
 </div>
 
 <script>
-// ─── Config ──────────────────────────────────────────────────────────
 const ASSETS = {
-  gold:  { label:'黄金', color:'#D4A843', symbol:'GC=F',  fmt: v=>'$'+v.toLocaleString('en',{minimumFractionDigits:1,maximumFractionDigits:1}) },
-  oil:   { label:'石油', color:'#4A9EBF', symbol:'CL=F',  fmt: v=>'$'+v.toFixed(2) },
-  btc:   { label:'比特币', color:'#F7931A', symbol:'BTC', fmt: v=>'$'+Math.round(v).toLocaleString() },
-  grain: { label:'粮食', color:'#7CB87A', symbol:'ZW=F',  fmt: v=>v.toFixed(1)+'¢' }
+  gold:  { label:'黄金',  color:'#D4A843', fmt: v=>'$'+v.toLocaleString('en',{minimumFractionDigits:1,maximumFractionDigits:1}) },
+  oil:   { label:'石油',  color:'#4A9EBF', fmt: v=>'$'+v.toFixed(2) },
+  btc:   { label:'比特币',color:'#F7931A', fmt: v=>'$'+Math.round(v).toLocaleString() },
+  grain: { label:'粮食',  color:'#7CB87A', fmt: v=>v.toFixed(1)+'¢' }
 };
 
-// Yahoo Finance CORS proxy — allorigins is a well-known public proxy
-const PROXY = 'https://api.allorigins.win/get?url=';
-const YF_BASE = 'https://query1.finance.yahoo.com/v8/finance/chart/';
-
-// ─── State ────────────────────────────────────────────────────────────
-let histClose = { gold:[], oil:[], btc:[], grain:[] };  // daily closes, newest last
+let histClose = { gold:[], oil:[], btc:[], grain:[] };
 let histDates  = [];
-let livePrice  = { gold:null, oil:null, btc:null, grain:null };
-let livePrev   = { gold:null, oil:null, btc:null, grain:null };  // prev close for % chg
+let livePrice  = {};
+let livePrev   = {};
 let sparkCharts = {};
 let mainChartInst = null;
 let currentRange = 30;
-let dataLoaded = false;
+let dataSource = {};  // track real vs simulated per asset
 
-// ─── Status UI ────────────────────────────────────────────────────────
-function setStatus(type, msg) {
-  const badge = document.getElementById('status-badge');
-  const msgEl = document.getElementById('status-msg');
-  badge.className = 'status-badge status-' + type;
-  badge.textContent = type==='loading' ? '⟳ 加载中' : type==='live' ? '● 实时' : '✕ 部分数据';
-  msgEl.textContent = msg;
+// ── CoinGecko: BTC (no CORS issues) ──────────────────────────────────
+async function fetchBTC() {
+  const [histR, priceR] = await Promise.all([
+    fetch('https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=usd&days=180&interval=daily'),
+    fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_change=true')
+  ]);
+  const hist = await histR.json();
+  const price = await priceR.json();
+  const pairs = hist.prices.map(([t,c]) => ({ d: new Date(t).toISOString().slice(0,10), c }));
+  return {
+    pairs,
+    currentPrice: price.bitcoin.usd,
+    prevClose: price.bitcoin.usd / (1 + price.bitcoin.usd_24h_change / 100)
+  };
 }
 
-// ─── Fetch helpers ────────────────────────────────────────────────────
-async function fetchYahooHistory(symbol, days) {
-  // range=1y gives ~252 trading days; enough for 180D view
-  const range = days <= 90 ? '6mo' : '1y';
-  const url = `${YF_BASE}${encodeURIComponent(symbol)}?interval=1d&range=${range}`;
-  const proxyUrl = PROXY + encodeURIComponent(url);
-  const r = await fetch(proxyUrl);
-  const outer = await r.json();
-  const data = JSON.parse(outer.contents);
-  const result = data.chart.result[0];
-  const closes = result.indicators.quote[0].close;
-  const timestamps = result.timestamp;
-  const meta = result.meta;
-  // filter nulls
-  const pairs = timestamps.map((t,i)=>({t, c:closes[i]})).filter(x=>x.c!=null);
-  return { pairs, currentPrice: meta.regularMarketPrice, prevClose: meta.chartPreviousClose };
+// ── Yahoo Finance via corsproxy.io (more reliable than allorigins) ────
+async function fetchYahoo(symbol) {
+  const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?interval=1d&range=1y`;
+  // Try two proxies in sequence
+  const proxies = [
+    `https://corsproxy.io/?${encodeURIComponent(url)}`,
+    `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(url)}`
+  ];
+  let lastErr;
+  for (const proxy of proxies) {
+    try {
+      const r = await fetch(proxy, { signal: AbortSignal.timeout(8000) });
+      const text = await r.text();
+      // codetabs wraps differently — try direct parse first
+      let data;
+      try { data = JSON.parse(text); } catch { continue; }
+      // unwrap if wrapped by proxy
+      if (data.contents) data = JSON.parse(data.contents);
+      const result = data.chart.result[0];
+      const closes = result.indicators.quote[0].close;
+      const timestamps = result.timestamp;
+      const meta = result.meta;
+      const pairs = timestamps
+        .map((t,i) => ({ d: new Date(t*1000).toISOString().slice(0,10), c: closes[i] }))
+        .filter(x => x.c != null);
+      return { pairs, currentPrice: meta.regularMarketPrice, prevClose: meta.chartPreviousClose };
+    } catch(e) { lastErr = e; }
+  }
+  throw lastErr || new Error('All proxies failed for ' + symbol);
 }
 
-async function fetchBTCHistory(days) {
-  // CoinGecko free API — market_chart
-  const daysParam = days <= 90 ? 90 : 365;
-  const url = `https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=usd&days=${daysParam}&interval=daily`;
-  const r = await fetch(url);
-  const data = await r.json();
-  // prices: [[timestamp_ms, price], ...]
-  const pairs = data.prices.map(([t,c])=>({t: Math.floor(t/1000), c}));
-  // current price
-  const priceR = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_change=true');
-  const priceData = await priceR.json();
-  const currentPrice = priceData.bitcoin.usd;
-  const prevClose = currentPrice / (1 + priceData.bitcoin.usd_24h_change/100);
-  return { pairs, currentPrice, prevClose };
-}
-
-// ─── Align dates ──────────────────────────────────────────────────────
-function alignSeries(rawMap) {
-  // Find common date strings
-  const dateSets = Object.values(rawMap).map(({pairs}) =>
-    new Set(pairs.map(p => new Date(p.t*1000).toISOString().slice(0,10)))
-  );
-  // Intersection
-  let common = dateSets[0];
-  dateSets.forEach(s => { common = new Set([...common].filter(x=>s.has(x))); });
-  const sorted = [...common].sort();
-
-  const aligned = {};
+// ── Align all series to common dates ─────────────────────────────────
+function align(rawMap) {
+  const sets = Object.values(rawMap).map(({pairs}) => new Set(pairs.map(p=>p.d)));
+  let common = sets[0];
+  sets.forEach(s => { common = new Set([...common].filter(x=>s.has(x))); });
+  const dates = [...common].sort();
+  const series = {};
   Object.entries(rawMap).forEach(([k,{pairs}]) => {
-    const byDate = {};
-    pairs.forEach(p => { byDate[new Date(p.t*1000).toISOString().slice(0,10)] = p.c; });
-    aligned[k] = sorted.map(d => byDate[d] ?? null).filter(x=>x!=null);
+    const byDate = Object.fromEntries(pairs.map(p=>[p.d, p.c]));
+    series[k] = dates.map(d=>byDate[d]);
   });
-  return { dates: sorted, series: aligned };
+  return { dates, series };
 }
 
-// ─── Load all data ────────────────────────────────────────────────────
+// ── Simulated fallback for a single asset ────────────────────────────
+function simAsset(base, vol, seed, days) {
+  let p = base;
+  return Array.from({length:days}, (_,i) => {
+    const r = Math.sin(i*17.3 + seed)*0.5 + 0.5;
+    p *= (1 + (r-0.5)*2*vol);
+    return p;
+  });
+}
+
+// ── Main load ─────────────────────────────────────────────────────────
 async function loadAll() {
   setStatus('loading', '正在拉取实时行情…');
-  try {
-    const [goldR, oilR, grainR, btcR] = await Promise.all([
-      fetchYahooHistory('GC=F', 365),
-      fetchYahooHistory('CL=F', 365),
-      fetchYahooHistory('ZW=F', 365),
-      fetchBTCHistory(365)
-    ]);
 
-    const rawMap = { gold: goldR, oil: oilR, grain: grainR, btc: btcR };
-    const { dates, series } = alignSeries(rawMap);
+  // Fetch all four, catch individually so partial success works
+  const results = await Promise.allSettled([
+    fetchBTC().then(r => ({ key:'btc', ...r })),
+    fetchYahoo('GC=F').then(r => ({ key:'gold', ...r })),
+    fetchYahoo('CL=F').then(r => ({ key:'oil',  ...r })),
+    fetchYahoo('ZW=F').then(r => ({ key:'grain', ...r }))
+  ]);
 
-    histDates = dates;
-    histClose = series;
-
-    livePrice.gold  = goldR.currentPrice;
-    livePrice.oil   = oilR.currentPrice;
-    livePrice.btc   = btcR.currentPrice;
-    livePrice.grain = grainR.currentPrice;
-
-    livePrev.gold  = goldR.prevClose;
-    livePrev.oil   = oilR.prevClose;
-    livePrev.btc   = btcR.prevClose;
-    livePrev.grain = grainR.prevClose;
-
-    dataLoaded = true;
-    renderAll();
-    setStatus('live', `行情已更新 · ${new Date().toLocaleTimeString('zh-CN')}`);
-  } catch(e) {
-    console.error(e);
-    setStatus('error', '数据加载失败，使用模拟数据兜底。可能因 CORS 或 API 限频所致。');
-    loadFallback();
-  }
-}
-
-// ─── Fallback: simulated data ─────────────────────────────────────────
-function loadFallback() {
-  const BASES = { gold:3320, oil:78.5, btc:107000, grain:545 };
-  const VOLS  = { gold:.008, oil:.018, btc:.04, grain:.012 };
-  const days = 200;
-  const now = new Date();
-  const dates = [];
-  for(let i=days-1;i>=0;i--){
-    let d=new Date(now); d.setDate(d.getDate()-i);
-    dates.push(d.toISOString().slice(0,10));
-  }
-  histDates = dates;
-  function sim(base, vol, k) {
-    let p=base, arr=[];
-    for(let i=0;i<days;i++){
-      let r=Math.sin(i*17+k.charCodeAt(0)*31)*0.5+0.5;
-      p*=(1+(r-.5)*2*vol); arr.push(p);
+  const raw = {};
+  const failed = [];
+  results.forEach(r => {
+    if (r.status === 'fulfilled') {
+      const { key, pairs, currentPrice, prevClose } = r.value;
+      raw[key] = { pairs };
+      livePrice[key] = currentPrice;
+      livePrev[key]  = prevClose;
+      dataSource[key] = 'real';
+    } else {
+      failed.push(r.reason?.message || '?');
     }
-    return arr;
-  }
-  histClose.gold  = sim(BASES.gold, VOLS.gold, 'g');
-  histClose.oil   = sim(BASES.oil,  VOLS.oil,  'o');
-  histClose.btc   = sim(BASES.btc,  VOLS.btc,  'b');
-  histClose.grain = sim(BASES.grain,VOLS.grain, 'w');
-  for(let i=1;i<days;i++){
-    let od=(histClose.oil[i]-histClose.oil[i-1])/histClose.oil[i-1];
-    histClose.gold[i]*=(1+od*.25);
-    histClose.grain[i]*=(1+od*.35);
-  }
-  Object.keys(ASSETS).forEach(k=>{
-    let arr=histClose[k];
-    livePrice[k]=arr[arr.length-1];
-    livePrev[k]=arr[arr.length-2];
   });
-  dataLoaded = true;
+
+  // For any failed asset, generate simulated data aligned to BTC or gold dates
+  const refDates = raw.btc?.pairs.map(p=>p.d) || raw.gold?.pairs.map(p=>p.d) || genDates(180);
+  const simBases = { gold:3320, oil:89, btc:107000, grain:545 };
+  const simVols  = { gold:.009, oil:.018, btc:.038, grain:.012 };
+  const simSeeds = { gold:3, oil:7, btc:11, grain:17 };
+
+  Object.keys(ASSETS).forEach(k => {
+    if (!raw[k]) {
+      const arr = simAsset(simBases[k], simVols[k], simSeeds[k], refDates.length);
+      raw[k] = { pairs: refDates.map((d,i) => ({ d, c: arr[i] })) };
+      livePrice[k] = arr[arr.length-1];
+      livePrev[k]  = arr[arr.length-2];
+      dataSource[k] = 'sim';
+    }
+  });
+
+  const { dates, series } = align(raw);
+  histDates = dates;
+  histClose = series;
+
+  const realCount = Object.values(dataSource).filter(v=>v==='real').length;
+  if (realCount === 4) {
+    setStatus('live', `行情已更新 · ${new Date().toLocaleTimeString('zh-CN')}`);
+  } else if (realCount > 0) {
+    const simKeys = Object.entries(dataSource).filter(([,v])=>v==='sim').map(([k])=>ASSETS[k].label);
+    setStatus('partial', `部分实时 · ${simKeys.join('、')}使用模拟数据`);
+  } else {
+    setStatus('error', '网络受限，使用模拟数据');
+  }
+
   renderAll();
 }
 
-// ─── Render ───────────────────────────────────────────────────────────
+function genDates(n) {
+  return Array.from({length:n}, (_,i) => {
+    const d = new Date(); d.setDate(d.getDate()-n+i+1);
+    return d.toISOString().slice(0,10);
+  });
+}
+
+function setStatus(type, msg) {
+  const b = document.getElementById('status-badge');
+  const m = document.getElementById('status-msg');
+  b.className = 'status-badge status-' + type;
+  b.textContent = { loading:'⟳ 加载中', live:'● 实时', partial:'◑ 部分实时', error:'✕ 模拟数据' }[type];
+  m.textContent = msg;
+}
+
+// ── Render ────────────────────────────────────────────────────────────
 function renderAll() {
   renderCards();
   buildMainChart(currentRange);
@@ -363,17 +347,18 @@ function renderAll() {
 
 function renderCards() {
   Object.keys(ASSETS).forEach(k => {
-    let p = livePrice[k], prev = livePrev[k];
-    let chg = prev ? (p-prev)/prev*100 : 0;
-    document.getElementById('p-'+k).textContent = ASSETS[k].fmt(p);
+    const p = livePrice[k], prev = livePrev[k];
+    const chg = prev ? (p-prev)/prev*100 : 0;
+    const tag = dataSource[k]==='real'
+      ? '<span class="data-tag tag-real">实时</span>'
+      : '<span class="data-tag tag-sim">模拟</span>';
+    document.getElementById('p-'+k).innerHTML = ASSETS[k].fmt(p) + tag;
     document.getElementById('p-'+k).classList.remove('loading-price');
-    let el = document.getElementById('c-'+k);
+    const el = document.getElementById('c-'+k);
     el.textContent = (chg>=0?'+':'')+chg.toFixed(2)+'%';
     el.className = 'asset-change '+(chg>=0?'up':'down');
     el.style.color = '';
-    // sparkline: last 20 closes
-    let spark = histClose[k].slice(-20);
-    drawSparkline('s-'+k, spark, ASSETS[k].color);
+    drawSparkline('s-'+k, histClose[k].slice(-20), ASSETS[k].color);
   });
 }
 
@@ -402,27 +387,21 @@ function buildMainChart(days) {
   const { dates, series } = getSlice(days);
   const dashes = { gold:[], oil:[5,3], btc:[2,2], grain:[8,4] };
   const datasets = Object.entries(series).map(([k,arr])=>({
-    label: ASSETS[k].label,
-    data: arr.map(v=>+((v/arr[0]-1)*100).toFixed(3)),
-    borderColor: ASSETS[k].color,
-    borderWidth:1.5, pointRadius:0, fill:false, tension:.2,
-    borderDash: dashes[k]
+    label:ASSETS[k].label, data:arr.map(v=>+((v/arr[0]-1)*100).toFixed(3)),
+    borderColor:ASSETS[k].color, borderWidth:1.5, pointRadius:0, fill:false, tension:.2, borderDash:dashes[k]
   }));
-  const labels = dates.map(d => { let p=d.slice(5); return p.replace('-','/'); });
+  const labels = dates.map(d=>d.slice(5).replace('-','/'));
   if (mainChartInst) mainChartInst.destroy();
   mainChartInst = new Chart(document.getElementById('mainChart').getContext('2d'), {
-    type:'line',
-    data:{ labels, datasets },
+    type:'line', data:{ labels, datasets },
     options:{
       responsive:true, maintainAspectRatio:false,
       interaction:{mode:'index',intersect:false},
       plugins:{
         legend:{display:false},
-        tooltip:{
-          backgroundColor:'#1e2023', borderColor:'rgba(255,255,255,.1)', borderWidth:1,
+        tooltip:{ backgroundColor:'#1e2023', borderColor:'rgba(255,255,255,.1)', borderWidth:1,
           titleColor:'#9a9da3', bodyColor:'#e8e9ea',
-          callbacks:{label: c=>' '+c.dataset.label+': '+(c.parsed.y>=0?'+':'')+c.parsed.y.toFixed(2)+'%'}
-        }
+          callbacks:{label:c=>' '+c.dataset.label+': '+(c.parsed.y>=0?'+':'')+c.parsed.y.toFixed(2)+'%'} }
       },
       scales:{
         x:{ ticks:{color:'#5c5f66',font:{size:10},maxTicksLimit:8,autoSkip:true}, grid:{color:'rgba(255,255,255,.05)',drawBorder:false} },
@@ -432,25 +411,24 @@ function buildMainChart(days) {
   });
 }
 
-function corrPearson(a, b) {
-  let n=a.length, ma=a.reduce((s,x)=>s+x)/n, mb=b.reduce((s,x)=>s+x)/n;
-  let num=0,da=0,db=0;
-  for(let i=0;i<n;i++){let x=a[i]-ma,y=b[i]-mb;num+=x*y;da+=x*x;db+=y*y;}
-  return da&&db ? num/Math.sqrt(da*db) : 0;
-}
 function rets(arr){ return arr.map((p,i)=>i>0?(p-arr[i-1])/arr[i-1]:0).slice(1); }
+function corrPearson(a,b){
+  let n=a.length,ma=a.reduce((s,x)=>s+x)/n,mb=b.reduce((s,x)=>s+x)/n,num=0,da=0,db=0;
+  for(let i=0;i<n;i++){let x=a[i]-ma,y=b[i]-mb;num+=x*y;da+=x*x;db+=y*y;}
+  return da&&db?num/Math.sqrt(da*db):0;
+}
 function corrColor(v){ if(v>=.7)return'rgba(76,175,119,.25)';if(v>=.3)return'rgba(76,175,119,.12)';if(v>=-.3)return'rgba(255,255,255,.05)';if(v>=-.7)return'rgba(74,158,191,.12)';return'rgba(74,158,191,.25)'; }
 function corrTextColor(v){ if(v>=.5)return'#4CAF77';if(v<=-.5)return'#4A9EBF';return'#9a9da3'; }
 
 function buildCorrGrid() {
-  const { series } = getSlice(30);
+  const {series} = getSlice(30);
   const keys = Object.keys(ASSETS);
-  const short = { gold:'金', oil:'油', btc:'币', grain:'粮' };
+  const short = {gold:'金',oil:'油',btc:'币',grain:'粮'};
   let html = '<div></div>' + keys.map(k=>`<div class="corr-head">${short[k]}</div>`).join('');
   keys.forEach(ka => {
     html += `<div class="corr-label">${ASSETS[ka].label}</div>`;
     keys.forEach(kb => {
-      let v = ka===kb ? 1 : corrPearson(rets(series[ka]), rets(series[kb]));
+      const v = ka===kb ? 1 : corrPearson(rets(series[ka]),rets(series[kb]));
       html += `<div class="corr-cell" style="background:${corrColor(v)};color:${corrTextColor(v)}">${v.toFixed(2)}</div>`;
     });
   });
@@ -458,21 +436,19 @@ function buildCorrGrid() {
 }
 
 function buildSignals() {
-  const { series } = getSlice(30);
+  const {series} = getSlice(30);
   const ch = {};
-  Object.keys(ASSETS).forEach(k=>{ let s=series[k]; ch[k]=(s[s.length-1]-s[0])/s[0]*100; });
-  const oilBtcCorr = corrPearson(rets(series.oil), rets(series.btc));
-  const goldGrainCorr = corrPearson(rets(series.gold), rets(series.grain));
+  Object.keys(ASSETS).forEach(k=>{ const s=series[k]; ch[k]=(s[s.length-1]-s[0])/s[0]*100; });
+  const oilBtcCorr = corrPearson(rets(series.oil),rets(series.btc));
   const signals = [
-    { test:ch.oil>3&&ch.grain>2,           badge:'正相关', cls:'badge-pos', text:'石油上涨带动粮食走高，运输与化肥成本传导中' },
-    { test:ch.oil<-3&&ch.grain<-1,         badge:'同向',   cls:'badge-pos', text:'油价下跌，粮食运输与生产成本同步回落' },
-    { test:ch.gold>2&&ch.btc>5,            badge:'避险',   cls:'badge-neg', text:'黄金与比特币同步上涨，市场风险偏好下降，硬资产受追捧' },
-    { test:ch.gold>1.5&&ch.oil>2,          badge:'通胀',   cls:'badge-neg', text:'油价与金价共振上涨，通胀预期升温，实物资产溢价扩大' },
-    { test:Math.abs(ch.btc)>10,            badge:'高波动', cls:'badge-neu', text:`比特币本月波动显著 (${ch.btc.toFixed(1)}%)，与传统大宗相关性阶段性减弱` },
-    { test:ch.gold<-1&&ch.oil>3,           badge:'背离',   cls:'badge-neu', text:'黄金与石油背离：油价上涨但黄金承压，关注美元指数走势' },
-    { test:oilBtcCorr>0.4,                 badge:'联动',   cls:'badge-pos', text:`石油与比特币近30日相关系数 ${oilBtcCorr.toFixed(2)}，风险资产共振信号偏强` },
-    { test:goldGrainCorr>0.5,              badge:'联动',   cls:'badge-pos', text:`黄金与粮食相关系数 ${goldGrainCorr.toFixed(2)}，避险与通胀叙事共振` },
-    { test:true,                           badge:'观察',   cls:'badge-neu', text:`粮食${ch.grain>0?'↑':'↓'} ${Math.abs(ch.grain).toFixed(1)}%，石油${ch.oil>0?'↑':'↓'} ${Math.abs(ch.oil).toFixed(1)}%，能源-农业传导链持续跟踪` }
+    { test:ch.oil>3&&ch.grain>2,   badge:'正相关', cls:'badge-pos', text:'石油上涨带动粮食走高，运输与化肥成本传导中' },
+    { test:ch.oil<-3&&ch.grain<-1, badge:'同向',   cls:'badge-pos', text:'油价下跌，粮食运输与生产成本同步回落' },
+    { test:ch.gold>2&&ch.btc>5,    badge:'避险',   cls:'badge-neg', text:'黄金与比特币同步上涨，硬资产受追捧' },
+    { test:ch.gold>1.5&&ch.oil>2,  badge:'通胀',   cls:'badge-neg', text:'油价与金价共振上涨，通胀预期升温' },
+    { test:Math.abs(ch.btc)>10,    badge:'高波动', cls:'badge-neu', text:`比特币本月波动显著 (${ch.btc.toFixed(1)}%)` },
+    { test:ch.gold<-1&&ch.oil>3,   badge:'背离',   cls:'badge-neu', text:'黄金与石油背离：油价涨但金价承压，关注美元走势' },
+    { test:oilBtcCorr>0.4,         badge:'联动',   cls:'badge-pos', text:`石油与比特币相关系数 ${oilBtcCorr.toFixed(2)}，风险资产共振` },
+    { test:true,                   badge:'观察',   cls:'badge-neu', text:`粮食${ch.grain>0?'↑':'↓'}${Math.abs(ch.grain).toFixed(1)}% · 石油${ch.oil>0?'↑':'↓'}${Math.abs(ch.oil).toFixed(1)}% · 能源-农业传导持续跟踪` }
   ];
   document.getElementById('signal-list').innerHTML = signals.filter(s=>s.test).slice(0,4).map(s=>
     `<li class="signal-item"><span class="signal-badge ${s.cls}">${s.badge}</span><span class="signal-text">${s.text}</span></li>`
@@ -480,11 +456,11 @@ function buildSignals() {
 }
 
 function buildVolGrid() {
-  const { series } = getSlice(30);
+  const {series} = getSlice(30);
   const vols = {};
-  Object.entries(series).forEach(([k,arr]) => {
-    let r = rets(arr), mean=r.reduce((a,b)=>a+b)/r.length;
-    vols[k] = Math.sqrt(r.reduce((a,x)=>a+(x-mean)**2,0)/r.length) * Math.sqrt(252) * 100;
+  Object.entries(series).forEach(([k,arr])=>{
+    const r=rets(arr), mean=r.reduce((a,b)=>a+b)/r.length;
+    vols[k] = Math.sqrt(r.reduce((a,x)=>a+(x-mean)**2,0)/r.length)*Math.sqrt(252)*100;
   });
   const maxV = Math.max(...Object.values(vols));
   document.getElementById('vol-grid').innerHTML = Object.entries(vols).map(([k,v])=>`
@@ -499,31 +475,27 @@ function setRange(days, btn) {
   currentRange = days;
   document.querySelectorAll('.ctrl-btn').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
-  if (dataLoaded) buildMainChart(days);
+  if (histDates.length) buildMainChart(days);
 }
 
 function selectCard(key, el) {
-  document.querySelectorAll('.asset-card').forEach(c=>{
-    c.className = c.className.replace(/sel-\w+/g,'').trim();
-  });
+  document.querySelectorAll('.asset-card').forEach(c=>{ c.className=c.className.replace(/sel-\w+/g,'').trim(); });
   el.classList.add('sel-'+key);
 }
 
 function updateClock() {
-  let d=new Date();
+  const d=new Date();
   document.getElementById('clock').textContent =
     d.getHours().toString().padStart(2,'0')+':'+
     d.getMinutes().toString().padStart(2,'0')+':'+
     d.getSeconds().toString().padStart(2,'0')+' SGT';
 }
 
-// ─── Init ─────────────────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
   updateClock();
   setInterval(updateClock, 1000);
   loadAll();
-  // Refresh every 5 minutes
-  setInterval(loadAll, 5 * 60 * 1000);
+  setInterval(loadAll, 5*60*1000);
 });
 </script>
 </body>
